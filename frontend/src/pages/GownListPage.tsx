@@ -70,6 +70,16 @@ function GownListPage() {
                                             "https://placehold.co/400x300?text=No+Image";
                                     }}
                                 />
+                                {/* <img
+                                    src={gown.imageUrl ?? "/placeholder-gown.png"}
+                                    alt={gown.name}
+                                    className="h-full w-full object-cover"
+                                    onError={e => {
+                                        // Fallback if image file is missing
+                                        (e.currentTarget as HTMLImageElement).src =
+                                            "https://placehold.co/400x300?text=No+Image";
+                                    }}
+                                /> */}
                             </div>
 
                             <div className="p-4">

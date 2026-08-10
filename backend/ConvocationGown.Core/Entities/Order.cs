@@ -1,4 +1,4 @@
-﻿namespace ConvocationGown.Core.Entities;
+namespace ConvocationGown.Core.Entities;
 public class Order
 {
 	public int Id { get; set; }
@@ -6,7 +6,7 @@ public class Order
 	public DateTime OrderDate { get; set; }
 	public DateTime DeliveryDate { get; set; }
 	public decimal TotalAmount { get; set; }
-	public string OrderStatus { get; set; } = string.Empty;
+	public string OrderStatus { get; set; } = "Enquiry";
 
 	public Customer? Customer { get; set; }
 	public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();

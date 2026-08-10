@@ -9,6 +9,7 @@ import ContactPage from "../pages/ContactPage";
 import AdminDashboardPage from "../pages/AdminDashboardPage";
 import ProtectedRoute from "../components/ProtectedRoute";
 import AdminGownPage from "../pages/AdminGownPage";
+import AdminOrderPage from "../pages/AdminOrderPage";
 
 function AppRouter() {
   return (
@@ -29,6 +30,11 @@ function AppRouter() {
           <Route path="admin/gowns" element={
             <ProtectedRoute>
               <AdminGownPage />
+            </ProtectedRoute>
+          } />
+          <Route path="admin/orders" element={
+            <ProtectedRoute>
+              <AdminOrderPage />
             </ProtectedRoute>
           } />
         </Route>

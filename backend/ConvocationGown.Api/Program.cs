@@ -147,11 +147,19 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Apply migrations
+// Apply migrations & update default order statuses
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+    try
+    {
+        db.Database.ExecuteSqlRaw("UPDATE \"Orders\" SET \"OrderStatus\" = 'Enquiry' WHERE \"OrderStatus\" = 'Pending' OR \"OrderStatus\" IS NULL OR \"OrderStatus\" = '';");
+    }
+    catch
+    {
+        // Table may not exist yet on clean DB init
+    }
 }
 
 app.Run();

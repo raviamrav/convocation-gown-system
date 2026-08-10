@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using ConvocationGown.Core.Entities;
 using ConvocationGown.Infrastructure.Data;
 using ConvocationGown.Api.DTOs;
@@ -53,6 +53,29 @@ namespace ConvocationGown.Api.Controllers
 
             return Ok(order);
 
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("{id}/status")]
+        public IActionResult UpdateOrderStatus(int id, [FromBody] UpdateOrderStatusDto dto)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.OrderStatus))
+            {
+                return BadRequest(new { message = "OrderStatus is required." });
+            }
+
+            try
+            {
+                var success = _orderService.UpdateOrderStatus(id, dto.OrderStatus);
+                if (!success)
+                    return NotFound(new { message = $"Order with ID {id} not found." });
+
+                return Ok(new { message = "Order status updated successfully.", orderId = id, status = dto.OrderStatus });
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
         /*

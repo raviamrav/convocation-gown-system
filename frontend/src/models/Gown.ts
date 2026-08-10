@@ -6,4 +6,5 @@ export interface Gown {
     color: string;
     price: number;
     cautionDeposit: number;
+    // imageUrl?: string;
 }

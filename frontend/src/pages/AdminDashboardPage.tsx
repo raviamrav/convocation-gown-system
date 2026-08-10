@@ -24,23 +24,12 @@ return (
                     ⚙️ Manage Gowns
                 </Link>
 
-                {/* Future features */}
-
-                {/* 
                 <Link
                     to="/admin/orders"
-                    className="bg-green-500 text-white rounded-lg px-6 py-4 text-center font-semibold hover:bg-green-600 transition"
+                    className="bg-emerald-600 text-white rounded-lg px-6 py-4 text-center font-semibold hover:bg-emerald-700 transition flex items-center justify-center gap-2 shadow-sm"
                 >
                     📦 Manage Orders
                 </Link>
-
-                <Link
-                    to="/admin/reports"
-                    className="bg-purple-500 text-white rounded-lg px-6 py-4 text-center font-semibold hover:bg-purple-600 transition"
-                >
-                    📊 Reports
-                </Link>
-                */}
 
 
             </div>

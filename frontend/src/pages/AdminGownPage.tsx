@@ -72,8 +72,8 @@ function AdminGownPage() {
             return;
         }
 
-        alert("Sorry!! Delete function is disabled in the public demo.");
-        return;
+        // alert("Sorry!! Delete function is disabled in the public demo.");
+        // return;
 
         try {
             await deleteGown(id);

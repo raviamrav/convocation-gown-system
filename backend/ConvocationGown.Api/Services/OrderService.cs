@@ -1,4 +1,4 @@
-﻿using ConvocationGown.Api.DTOs;
+using ConvocationGown.Api.DTOs;
 using ConvocationGown.Core.Entities;
 using ConvocationGown.Infrastructure.Data;
 using AutoMapper;
@@ -48,7 +48,7 @@ namespace ConvocationGown.Api.Services
             order.OrderItems = _mapper.Map<List<OrderItem>>(dto.Items);
 
             order.OrderDate = DateTime.UtcNow;
-            order.OrderStatus = "Pending";
+            order.OrderStatus = "Enquiry";
 
             //fetch all gowns at once
             var gownIds = order.OrderItems.Select(i => i.GownId).ToList();
@@ -99,9 +99,10 @@ namespace ConvocationGown.Api.Services
             {
                 Id = order.Id,
                 CustomerName = order.Customer!.Name,
+                OrderDate = order.OrderDate,
                 DeliveryDate = order.DeliveryDate,
                 TotalAmount = order.TotalAmount,
-                OrderStatus = order.OrderStatus,
+                OrderStatus = string.IsNullOrWhiteSpace(order.OrderStatus) ? "Enquiry" : order.OrderStatus,
 
                 Items = order.OrderItems!.Select(item => new ResponseOrderItemDto
                 {
@@ -131,9 +132,10 @@ namespace ConvocationGown.Api.Services
             {
                 Id = order.Id,
                 CustomerName = order.Customer!.Name,
+                OrderDate = order.OrderDate,
                 DeliveryDate = order.DeliveryDate,
                 TotalAmount = order.TotalAmount,
-                OrderStatus = order.OrderStatus,
+                OrderStatus = string.IsNullOrWhiteSpace(order.OrderStatus) ? "Enquiry" : order.OrderStatus,
 
                 Items = order.OrderItems!.Select(item => new ResponseOrderItemDto
                 {
@@ -145,6 +147,25 @@ namespace ConvocationGown.Api.Services
             };
 
             return result;
+        }
+
+        public static readonly string[] AllowedStatuses = new[] { "Enquiry", "Pending", "Confirmed", "Delivered", "Complete" };
+
+        public bool UpdateOrderStatus(int id, string newStatus)
+        {
+            var validStatus = AllowedStatuses.FirstOrDefault(s => s.Equals(newStatus, StringComparison.OrdinalIgnoreCase));
+            if (validStatus == null)
+            {
+                throw new ArgumentException($"Invalid OrderStatus '{newStatus}'. Allowed values: {string.Join(", ", AllowedStatuses)}");
+            }
+
+            var order = _context.Orders.FirstOrDefault(o => o.Id == id);
+            if (order == null)
+                return false;
+
+            order.OrderStatus = validStatus;
+            _context.SaveChanges();
+            return true;
         }
     }
 }
