@@ -1,9 +1,11 @@
 import AppRouter from "./router/AppRouter";
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   return (
     <div className="min-h-screen bg-gray-100">
       <AppRouter />
+      <Analytics />
     </div>
   );
 }
