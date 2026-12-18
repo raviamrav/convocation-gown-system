@@ -1,0 +1,586 @@
+/* Homepage-only visual theme: burgundy, warm blush and deep teal. */
+.convocation-home {
+  --cv-burgundy: #68172f;
+  --cv-burgundy-dark: #431020;
+  --cv-gold: #e7b64f;
+  --cv-cream: #fbf6ef;
+  --cv-blush: #f3e7df;
+  --cv-ink: #271d20;
+  --cv-teal: #104c48;
+  color: var(--cv-ink);
+  background: #fffdf9;
+  overflow: hidden;
+}
+
+.convocation-home * {
+  box-sizing: border-box;
+}
+
+.convocation-hero {
+  min-height: 570px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background: var(--cv-burgundy-dark);
+  overflow: hidden;
+}
+
+.convocation-hero__image {
+  position: absolute;
+  inset: 0 0 0 35%;
+  z-index: -2;
+}
+
+.convocation-hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--cv-burgundy-dark) 0%, rgba(67,16,32,.88) 13%, rgba(67,16,32,.28) 48%, rgba(30,12,18,.08) 100%);
+}
+
+.convocation-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.convocation-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 68%;
+  height: 145%;
+  left: -19%;
+  top: -23%;
+  border-radius: 0 48% 52% 0;
+  background: linear-gradient(135deg, #791d3a, var(--cv-burgundy-dark));
+  border-right: 2px solid rgba(231,182,79,.75);
+  transform: rotate(-4deg);
+}
+
+.convocation-hero__content {
+  width: min(660px, 58%);
+  padding: 82px clamp(28px, 6vw, 100px);
+  color: #fffaf4;
+}
+
+.convocation-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cv-burgundy);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.convocation-hero .convocation-eyebrow {
+  color: #f3c75e;
+}
+
+.convocation-eyebrow__line {
+  display: inline-block;
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+}
+
+.convocation-hero h1 {
+  margin: 22px 0 18px;
+  max-width: 650px;
+  color: #fffaf4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 5.3vw, 5.15rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: .99;
+}
+
+.convocation-hero h1 span {
+  color: #efbd55;
+  font-style: italic;
+}
+
+.convocation-hero__content > p {
+  max-width: 440px;
+  margin: 0;
+  color: rgba(255,250,244,.88);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.7;
+}
+
+.convocation-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 32px;
+}
+
+.convocation-button {
+  min-height: 49px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 23px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .91rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.convocation-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(0,0,0,.15);
+}
+
+.convocation-button--gold {
+  color: #351c13;
+  background: var(--cv-gold);
+}
+
+.convocation-hero__text-link {
+  color: #fffaf4;
+  font-weight: 700;
+  text-decoration-color: #e7b64f;
+  text-underline-offset: 6px;
+}
+
+.convocation-hero__signature {
+  position: absolute;
+  right: 4%;
+  bottom: 28px;
+  color: rgba(255,255,255,.82);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  transform: rotate(-5deg);
+}
+
+.convocation-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 24px clamp(20px, 6vw, 90px);
+  background: var(--cv-cream);
+  border-bottom: 1px solid #eadbd1;
+}
+
+.convocation-benefit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 7px 16px;
+  border-right: 1px solid #d9c6bc;
+}
+
+.convocation-benefit:last-child {
+  border-right: 0;
+}
+
+.convocation-benefit__icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff8f1;
+  background: var(--cv-burgundy);
+  font-size: 1.25rem;
+}
+
+.convocation-benefit strong,
+.convocation-benefit small {
+  display: block;
+}
+
+.convocation-benefit strong {
+  font-size: .94rem;
+}
+
+.convocation-benefit small {
+  margin-top: 3px;
+  color: #76676a;
+  font-size: .77rem;
+}
+
+.convocation-collection {
+  padding: 76px clamp(22px, 5vw, 76px) 68px;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(243,231,223,.65), transparent 38%),
+    #fffdf9;
+}
+
+.convocation-section-heading {
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.convocation-section-heading h2,
+.convocation-process h2,
+.convocation-contact h2 {
+  margin: 10px 0 9px;
+  color: var(--cv-burgundy-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.convocation-section-heading p {
+  margin: 0;
+  color: #75696a;
+}
+
+.convocation-collection__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.convocation-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #eadfd7;
+  border-radius: 13px;
+  color: inherit;
+  background: #fff;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(62,30,34,.06);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.convocation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(62,30,34,.13);
+}
+
+.convocation-card__number {
+  position: absolute;
+  z-index: 1;
+  top: 13px;
+  left: 13px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  color: #fff;
+  background: rgba(68,16,32,.86);
+  font-size: .7rem;
+  letter-spacing: .08em;
+}
+
+.convocation-card__image {
+  display: block;
+  height: 220px;
+  overflow: hidden;
+  background: var(--cv-blush);
+}
+
+.convocation-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+
+.convocation-card:hover .convocation-card__image img {
+  transform: scale(1.045);
+}
+
+.convocation-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 17px 18px;
+}
+
+.convocation-card__body strong,
+.convocation-card__body small {
+  display: block;
+}
+
+.convocation-card__body strong {
+  color: var(--cv-burgundy-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.convocation-card__body small {
+  margin-top: 5px;
+  color: #817477;
+  font-size: .79rem;
+}
+
+.convocation-card__arrow {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #351c13;
+  background: var(--cv-gold);
+  font-size: 1.1rem;
+}
+
+.convocation-collection__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 29px;
+  color: #77696b;
+  font-size: .9rem;
+}
+
+.convocation-inline-link {
+  color: var(--cv-burgundy);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.convocation-process {
+  display: grid;
+  grid-template-columns: minmax(260px, .85fr) 1.5fr;
+  gap: 55px;
+  align-items: center;
+  padding: 65px clamp(22px, 7vw, 105px);
+  color: #fffaf4;
+  background: var(--cv-teal);
+}
+
+.convocation-process .convocation-eyebrow {
+  color: #f0c66c;
+}
+
+.convocation-process h2 {
+  max-width: 440px;
+  color: #fffaf4;
+}
+
+.convocation-process__intro > p {
+  max-width: 390px;
+  margin: 0 0 25px;
+  color: rgba(255,250,244,.78);
+  line-height: 1.65;
+}
+
+.convocation-button--light {
+  color: var(--cv-teal);
+  background: #fffaf4;
+}
+
+.convocation-process__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.convocation-process__steps article {
+  min-height: 170px;
+  padding: 20px 19px;
+  border-top: 1px solid rgba(255,255,255,.42);
+  background: rgba(255,255,255,.055);
+}
+
+.convocation-step-number {
+  color: #f0c66c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+}
+
+.convocation-process__steps h3 {
+  margin: 18px 0 7px;
+  color: #fffaf4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.convocation-process__steps p {
+  margin: 0;
+  color: rgba(255,250,244,.72);
+  font-size: .88rem;
+  line-height: 1.6;
+}
+
+.convocation-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 38px clamp(22px, 7vw, 105px);
+  background: var(--cv-blush);
+}
+
+.convocation-contact .convocation-eyebrow {
+  color: var(--cv-burgundy);
+}
+
+.convocation-contact h2 {
+  margin-bottom: 0;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+}
+
+.convocation-button--burgundy {
+  flex: 0 0 auto;
+  color: #fffaf4;
+  background: var(--cv-burgundy);
+}
+
+@media (max-width: 1000px) {
+  .convocation-collection__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .convocation-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+
+  .convocation-benefit:nth-child(2) {
+    border-right: 0;
+  }
+
+  .convocation-process {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 640px) {
+  .convocation-hero {
+    min-height: 620px;
+    align-items: flex-end;
+  }
+
+  .convocation-hero__image {
+    inset: 0;
+  }
+
+  .convocation-hero__image::after {
+    background: linear-gradient(0deg, rgba(48,12,24,.98) 0%, rgba(48,12,24,.86) 42%, rgba(48,12,24,.12) 100%);
+  }
+
+  .convocation-hero::before {
+    display: none;
+  }
+
+  .convocation-hero__content {
+    width: 100%;
+    padding: 220px 25px 55px;
+  }
+
+  .convocation-hero h1 {
+    font-size: clamp(2.65rem, 12vw, 4rem);
+  }
+
+  .convocation-hero__signature {
+    display: none;
+  }
+
+  .convocation-benefits {
+    grid-template-columns: 1fr 1fr;
+    padding: 17px 12px;
+  }
+
+  .convocation-benefit {
+    justify-content: flex-start;
+    padding: 9px 7px;
+    border-right: 0;
+  }
+
+  .convocation-benefit__icon {
+    width: 35px;
+    height: 35px;
+    flex-basis: 35px;
+  }
+
+  .convocation-benefit strong {
+    font-size: .82rem;
+  }
+
+  .convocation-benefit small {
+    font-size: .69rem;
+  }
+
+  .convocation-collection {
+    padding: 54px 18px;
+  }
+
+  .convocation-collection__grid {
+    gap: 13px;
+  }
+
+  .convocation-card__image {
+    height: 150px;
+  }
+
+  .convocation-card__body {
+    padding: 13px 11px;
+  }
+
+  .convocation-card__body strong {
+    font-size: .98rem;
+  }
+
+  .convocation-card__body small {
+    font-size: .7rem;
+  }
+
+  .convocation-card__arrow {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+  }
+
+  .convocation-collection__footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .convocation-process {
+    padding: 50px 22px;
+  }
+
+  .convocation-process__steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .convocation-process__steps article {
+    min-height: 0;
+  }
+
+  .convocation-process__steps h3 {
+    margin-top: 10px;
+  }
+
+  .convocation-contact {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 34px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convocation-home *,
+  .convocation-home *::before,
+  .convocation-home *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,186 @@
+.public-site .navy-home-page {
+  --site-ink: #102b49;
+  --site-ink-deep: #0b2138;
+  --site-gold: #c99d4b;
+  --site-gold-light: #ead4a2;
+  --site-paper: #fbfaf7;
+  --site-white: #ffffff;
+  --site-muted: #666b70;
+  --site-line: #e7e2d9;
+}
+
+.public-site .navy-home-page .home-hero {
+  display: grid;
+  min-height: 430px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(400px, 1.1fr);
+  background:
+    radial-gradient(ellipse at 70% 50%, #f2ecdf 0, #f8f6f0 45%, transparent 46%),
+    var(--site-paper);
+}
+
+.public-site .navy-home-page .home-hero::before {
+  content: none;
+}
+
+.public-site .navy-home-page .home-hero__copy {
+  width: auto;
+  max-width: none;
+  margin-right: 0;
+  border-radius: 0;
+  padding-right: 10px;
+  background: transparent;
+}
+
+.public-site .navy-home-page .home-hero__copy .site-eyebrow {
+  color: #8d6a30;
+}
+
+.public-site .navy-home-page .home-hero__copy h1 {
+  color: var(--site-ink);
+}
+
+.public-site .navy-home-page .home-hero__copy p {
+  color: #474d53;
+}
+
+.public-site .navy-home-page .home-hero__actions .site-button {
+  border-color: var(--site-ink);
+  background: var(--site-ink);
+  color: white;
+}
+
+.public-site .navy-home-page .home-hero__actions .site-button:hover {
+  border-color: var(--site-ink-deep);
+  background: var(--site-ink-deep);
+}
+
+.public-site .navy-home-page .home-hero__actions .site-text-link {
+  color: var(--site-ink);
+}
+
+.public-site .navy-home-page .home-hero__art {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  min-height: 430px;
+  background:
+    radial-gradient(ellipse at 70% 50%, #f2ecdf 0, #f8f6f0 45%, transparent 46%),
+    var(--site-paper);
+}
+
+.public-site .navy-home-page .home-hero__sun {
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  width: min(31vw, 350px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(201 157 75 / 36%);
+  border-radius: 50%;
+  background: rgb(234 212 162 / 26%);
+}
+
+.public-site .navy-home-page .home-hero__figure {
+  position: absolute;
+  bottom: 0;
+  width: 34%;
+  height: 88%;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+}
+
+.public-site .navy-home-page .home-hero__figure--left {
+  left: 2%;
+  height: 76%;
+}
+
+.public-site .navy-home-page .home-hero__figure--main {
+  z-index: 1;
+  left: 31%;
+  width: 39%;
+  height: 98%;
+}
+
+.public-site .navy-home-page .home-hero__figure--right {
+  right: 1%;
+  height: 79%;
+}
+
+.public-site .navy-home-page .home-hero__caption {
+  position: absolute;
+  right: 7%;
+  bottom: 24px;
+  z-index: 1;
+  border: 1px solid rgb(16 43 73 / 12%);
+  border-radius: 99px;
+  padding: 8px 13px;
+  background: rgb(255 255 255 / 85%);
+  color: var(--site-ink);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.public-site .navy-home-page .home-collection__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.public-site .navy-home-page .home-collection-card__image {
+  height: 235px;
+}
+
+@media (max-width: 760px) {
+  .public-site .navy-home-page .home-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .public-site .navy-home-page .home-hero__copy {
+    width: auto;
+    background: transparent;
+    padding-right: 24px;
+  }
+
+  .public-site .navy-home-page .home-hero__art {
+    min-height: 330px;
+    margin: 0 12px;
+  }
+
+  .public-site .navy-home-page .home-hero__sun {
+    right: 14%;
+    width: 250px;
+  }
+
+  .public-site .navy-home-page .home-collection__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .public-site .navy-home-page .home-collection-card__image {
+    height: 195px;
+  }
+}
+
+@media (max-width: 520px) {
+  .public-site .navy-home-page .home-hero__art {
+    min-height: 270px;
+  }
+
+  .public-site .navy-home-page .home-hero__figure--left,
+  .public-site .navy-home-page .home-hero__figure--right {
+    height: 70%;
+  }
+
+  .public-site .navy-home-page .home-hero__figure--main {
+    height: 94%;
+  }
+
+  .public-site .navy-home-page .home-collection__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .public-site .navy-home-page .home-collection-card__image {
+    height: 240px;
+  }
+}

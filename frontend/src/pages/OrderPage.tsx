@@ -34,8 +34,7 @@ function OrderPage() {
                 const data = await getGowns();
                 setGowns(data);
             } catch {
-                //setError("Failed to fetch gowns.");
-                setError("⚠️ Service temporarily unavailable — monthly hosting limit reached.\nFor a live demo, please contact: raviamrav@yahoo.com");
+                setError("We couldn't load the gowns for your order. Check your connection and try again.");
             } finally {
                 setLoading(false);
             }
@@ -111,185 +110,170 @@ function OrderPage() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto px-4 py-10 font-sans">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">🎓 Place Your Gown Order</h2>
+        <div className="public-page order-page">
+            <header className="public-page__intro">
+                <span className="site-eyebrow">Reservation</span>
+                <h1>Place your gown order</h1>
+                <p>Choose your gowns, add them to your order, and share your details.</p>
+            </header>
 
             {error && (
-                <div className="mb-4 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+                <div className="public-alert public-alert--error" role="alert">
                     {error}
                 </div>
             )}
             {success && (
-                <div className="mb-4 bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+                <div className="public-alert public-alert--success" role="status">
                     {success}
                 </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-8">
-
-                <section>
-                    <h3 className="text-lg font-semibold text-gray-700 mb-3">Customer Details</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit}>
+                <section className="order-page__section">
+                    <h2 className="order-page__section-title">Your details</h2>
+                    <div className="order-page__form-grid">
+                        <label className="public-sr-only" htmlFor="customerName">Full name</label>
                         <input
+                            id="customerName"
                             type="text"
                             placeholder="Full Name"
                             value={name}
                             onChange={e => setName(e.target.value)}
                             required
-                            className="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="public-input"
                         />
+                        <label className="public-sr-only" htmlFor="customerEmail">Email address</label>
                         <input
+                            id="customerEmail"
                             type="email"
                             placeholder="Email Address"
                             value={email}
                             onChange={e => setEmail(e.target.value)}
                             required
-                            className="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="public-input"
                         />
+                        <label className="public-sr-only" htmlFor="customerPhone">Phone number</label>
                         <input
+                            id="customerPhone"
                             type="tel"
                             placeholder="Phone Number"
                             value={phone}
                             onChange={e => setPhone(e.target.value)}
                             required
-                            className="border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="public-input"
                         />
-
-                        <div className="relative">
+                        <div>
+                            <label className="public-sr-only" htmlFor="deliveryDate">Convocation date</label>
                             <input
                                 id="deliveryDate"
                                 type="date"
                                 value={deliveryDate}
                                 onChange={e => setDeliveryDate(e.target.value)}
                                 required
-                                className="peer w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                className="public-input"
                             />
-
-                            <label
-                                htmlFor="deliveryDate"
-                                className="absolute left-3 -top-2 bg-white px-1 text-xs text-gray-500"
-                            >
-                                Convocation Date
-                            </label>
                         </div>
                     </div>
                 </section>
 
-                <section>
-                    <h3 className="text-lg font-semibold text-gray-700 mb-3">Available Gowns</h3>
+                <section className="order-page__section">
+                    <h2 className="order-page__section-title">Available gowns</h2>
                     {loading ? (
-                        <div className="flex items-center gap-2 text-gray-400 text-sm">
-                            <div className="w-5 h-5 border-2 border-blue-400 border-t-transparent rounded-full animate-spin" />
-                            Loading gowns…
+                        <div className="public-state" role="status" aria-live="polite">
+                            <div className="public-state__spinner" aria-hidden="true" />
+                            <p>Loading gowns…</p>
+                        </div>
+                    ) : gowns.length === 0 ? (
+                        <div className="public-state">
+                            <p>No gowns available at the moment.</p>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div className="order-page__gowns">
                             {gowns.map(gown => (
-                                <div
-                                    key={gown.id}
-                                    className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow"
-                                >
-                                    <div className="h-65 bg-gray-100 overflow-hidden">
+                                <article key={gown.id} className="public-product-card order-page__gown-card">
+                                    <div className="public-product-card__image">
                                         <img
                                             src={getGownImage(gown.name)}
                                             alt={gown.name}
-                                            className="w-full h-full object-cover"
+                                            loading="lazy"
                                             onError={e => {
                                                 (e.currentTarget as HTMLImageElement).src =
                                                     "https://placehold.co/400x300?text=No+Image";
                                             }}
                                         />
                                     </div>
-                                    <div className="p-3">
-                                        <p className="text-sm font-medium text-gray-800 leading-snug mb-1">{gown.name}</p>
-                                        <div className="flex gap-2 flex-wrap mb-3">
-                                            <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
-                                                {gown.size}
-                                            </span>
-                                            <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">
-                                                {gown.color}
-                                            </span>
-                                            <span className="text-xs bg-blue-50 text-blue-600 font-medium px-2 py-0.5 rounded-full">
-                                            Price: {gown.price} €
-                                            </span>
+                                    <div className="public-product-card__body">
+                                        <h3 className="public-product-card__title">{gown.name}</h3>
+                                        <div className="public-product-card__details">
+                                            <span>Size: {gown.size}</span>
+                                            <span>Color: {gown.color}</span>
+                                            <span className="public-product-card__price">Price: {gown.price} €</span>
                                         </div>
                                         <button
                                             type="button"
                                             onClick={() => addToCart(gown)}
-                                            className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition-colors"
+                                            className="order-page__add"
                                         >
-                                            + Add to Cart
+                                            Add to cart
                                         </button>
                                     </div>
-                                </div>
+                                </article>
                             ))}
                         </div>
                     )}
                 </section>
 
-                <section>
-                    <h3 className="text-lg font-semibold text-gray-700 mb-3">
-                        Cart{" "}
+                <section className="order-page__section">
+                    <h2 className="order-page__section-title">
+                        Your order{" "}
                         {cartTotal > 0 && (
-                            <span className="text-sm font-normal text-gray-400">
+                            <span className="order-page__cart-count">
                                 ({cartTotal} item{cartTotal !== 1 ? "s" : ""})
                             </span>
                         )}
-                    </h3>
+                    </h2>
 
                     {cart.length === 0 ? (
-                        <p className="text-gray-400 text-sm">Your cart is empty. Add gowns above.</p>
+                        <p className="order-page__cart-empty">Your cart is empty. Add gowns above.</p>
                     ) : (
-                        <div className="space-y-3">
+                        <div className="order-page__cart-list">
                             {cart.map(item => (
-                                <div
-                                    key={item.gownId}
-                                    className="flex items-center gap-4 bg-gray-50 border border-gray-200 rounded-xl p-3"
-                                >
+                                <div key={item.gownId} className="order-page__cart-item">
                                     <img
                                         src={item.gownImage}
-                                        alt={item.gownName}
-                                        className="w-14 h-14 object-cover rounded-lg flex-shrink-0"
+                                        alt=""
+                                        className="order-page__cart-image"
                                         onError={e => {
                                             (e.currentTarget as HTMLImageElement).src =
                                                 "https://placehold.co/100x100?text=?";
                                         }}
                                     />
-                                    <p className="flex-1 text-sm font-medium text-gray-700 leading-snug">
-                                        {item.gownName}
-                                    </p>
-                                    <div className="flex items-center gap-2">
+                                    <p className="order-page__cart-name">{item.gownName}</p>
+                                    <div className="order-page__quantity" aria-label={`Quantity for ${item.gownName}`}>
                                         <button
                                             type="button"
                                             onClick={() => updateQuantity(item.gownId, item.quantity - 1)}
-                                            className="w-7 h-7 rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-100 text-base leading-none"
+                                            aria-label={`Decrease ${item.gownName} quantity`}
                                         >
                                             −
                                         </button>
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                                <input 
-                                                    type="number"
-                                                    value={item.quantity}
-                                                    min="1"
-                                                    max="99"
-                                                    onChange={(e) => {
-                                                        const val = parseInt(e.target.value);
-                                                        if (!isNaN(val)) {
-                                                            updateQuantity(item.gownId, val);
-                                                        }
-                                                    }}
-                                                    style={{ 
-                                                        width: '40px', 
-                                                        textAlign: 'center',
-                                                        appearance: 'textfield',
-                                                        border: '1px solid #ccc',
-                                                    }}
-                                                />
-                                            </div>
+                                        <input
+                                            type="number"
+                                            value={item.quantity}
+                                            min="1"
+                                            max="99"
+                                            aria-label={`${item.gownName} quantity`}
+                                            onChange={e => {
+                                                const val = parseInt(e.target.value);
+                                                if (!isNaN(val)) {
+                                                    updateQuantity(item.gownId, val);
+                                                }
+                                            }}
+                                        />
                                         <button
                                             type="button"
                                             onClick={() => updateQuantity(item.gownId, item.quantity + 1)}
-                                            className="w-7 h-7 rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-100 text-base leading-none"
+                                            aria-label={`Increase ${item.gownName} quantity`}
                                         >
                                             +
                                         </button>
@@ -297,10 +281,10 @@ function OrderPage() {
                                     <button
                                         type="button"
                                         onClick={() => removeFromCart(item.gownId)}
-                                        className="text-red-400 hover:text-red-600 text-lg leading-none ml-1"
-                                        aria-label="Remove"
+                                        className="order-page__remove"
+                                        aria-label={`Remove ${item.gownName}`}
                                     >
-                                        ✕
+                                        ×
                                     </button>
                                 </div>
                             ))}
@@ -311,7 +295,7 @@ function OrderPage() {
                 <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition-colors text-base"
+                    className="order-page__submit"
                 >
                     {submitting ? "Submitting…" : "Submit Order"}
                 </button>
